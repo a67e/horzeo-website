@@ -3,225 +3,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="HORZEO, application de reconnaissance horlogère par intelligence artificielle.">
-<meta name="theme-color" content="#0b0b0d">
 <title>HORZEO — Watch Intelligence</title>
+<meta name="description" content="HORZEO reconnaît votre montre en une photo, affiche sa référence exacte, ses caractéristiques et sa valeur, et suit votre collection. Bientôt sur l'App Store.">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HORZEO — Watch Intelligence">
+<meta property="og:description" content="Visez. Scannez. Connaissez votre montre. 80 000 références, leurs photos et leurs prix.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c9a66b' stroke-width='4'/%3E%3Cpath d='M32 19v13l9 6' stroke='%23f5f3ef' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <style>
 :root {
     --gold: #c9a66b;
+    --gold-light: #e1cfaa;
     --background: #0b0b0d;
     --surface: #151518;
+    --surface-light: #1d1d21;
     --text: #f5f3ef;
     --muted: #aaa8a4;
     --border: #29282a;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
     background: var(--background);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
 }
 
-nav {
-    max-width: 1200px;
-    margin: auto;
-    padding: 25px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
+a { color: var(--text); text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+p { color: var(--muted); }
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.12;
 }
 
-.logo {
-    color: var(--gold);
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 7px;
-}
-
-.links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-
-a {
-    color: var(--text);
-    text-decoration: none;
-}
-
-.links a:hover {
-    color: var(--gold);
-}
-
-.hero {
-    max-width: 1200px;
-    margin: auto;
-    min-height: 620px;
-    padding: 75px 6%;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    gap: 50px;
-}
+h1 { font-size: clamp(44px, 6.4vw, 82px); margin: 18px 0; }
+h1 span, h2 span { color: var(--gold); }
+h2 { font-size: clamp(30px, 4vw, 46px); margin: 10px 0 18px; }
+h3 { font-size: 19px; font-weight: 600; margin: 10px 0 6px; }
 
 .eyebrow {
     color: var(--gold);
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
 }
 
-h1 {
-    font-size: clamp(48px, 6vw, 84px);
-    font-family: Georgia, serif;
-    font-weight: normal;
-    line-height: 1.08;
-    margin: 20px 0;
+.wrap { max-width: 1180px; margin: auto; padding: 0 6%; }
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(11, 11, 13, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
 }
 
-h1 span {
-    color: var(--gold);
+nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 16px;
+    padding-bottom: 16px;
 }
 
-h2 {
-    font-family: Georgia, serif;
-    font-size: clamp(30px, 4vw, 44px);
-    font-weight: normal;
-    line-height: 1.2;
-}
+.logo { color: var(--gold); font-size: 21px; font-weight: 700; letter-spacing: 7px; }
 
-p {
+.links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.links a:hover { color: var(--gold); }
+
+.lang {
+    background: none;
+    border: 1px solid var(--border);
     color: var(--muted);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    cursor: pointer;
 }
+.lang:hover { color: var(--text); border-color: var(--gold); }
+
+/* Boutons */
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
 .button {
-    display: inline-block;
-    padding: 15px 26px;
-    background: var(--gold);
-    color: #0b0b0d;
-    border-radius: 5px;
-    font-weight: bold;
-    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
 }
+.button.primary { background: var(--gold); color: #0b0b0d; }
+.button.primary:hover { background: var(--gold-light); }
+.button.ghost { border: 1px solid var(--border); }
+.button.ghost:hover { border-color: var(--gold); }
 
-.watch {
-    width: min(100%, 390px);
-    aspect-ratio: 1;
+.store {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.25;
+}
+.store strong { display: block; color: var(--text); font-size: 16px; }
+
+/* Héros */
+.hero {
     display: grid;
-    place-items: center;
-    margin: auto;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.hero p.lead { font-size: 18px; max-width: 540px; }
+
+.phones {
     position: relative;
+    height: 560px;
 }
 
-.watch svg {
-    width: 100%;
-    filter: drop-shadow(0 0 42px #c9a66b25);
+.phone {
+    position: absolute;
+    width: 250px;
+    border-radius: 38px;
+    border: 9px solid #1f1f23;
+    background: #000;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(201, 166, 107, 0.12);
 }
+.phone img { display: block; width: 100%; height: auto; }
+.phones .phone:first-child { left: 8%; top: 40px; transform: rotate(-4deg); }
+.phones .phone:last-child { right: 4%; top: 0; transform: rotate(3deg); }
 
+/* Chiffres */
 .statistics {
-    max-width: 1100px;
-    margin: auto;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 36px 20px;
+}
+.statistics .wrap {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
     text-align: center;
-    gap: 20px;
+    padding-top: 34px;
+    padding-bottom: 34px;
 }
+.stat strong { display: block; color: var(--gold); font-size: clamp(26px, 3.6vw, 40px); font-weight: normal; font-family: Georgia, serif; }
+.stat span { font-size: 13px; color: var(--muted); }
 
-.stat strong {
-    display: block;
-    color: var(--gold);
-    font-size: clamp(24px, 4vw, 40px);
-    font-weight: normal;
+section { padding-top: 90px; padding-bottom: 20px; }
+section .intro { max-width: 640px; }
+
+/* Étapes */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+.step { text-align: center; }
+.step .phone { position: static; width: 220px; margin: 0 auto 22px; }
+.step .number {
+    display: inline-grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: 14px; font-weight: 700;
 }
+.step p { max-width: 300px; margin: 6px auto 0; }
 
-.stat span {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-section {
-    max-width: 1120px;
-    margin: auto;
-    padding: 85px 6%;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 35px;
-}
-
+/* Fonctionnalités */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
 .feature {
     background: var(--surface);
     border: 1px solid var(--border);
-    padding: 30px;
-    border-radius: 12px;
+    border-radius: 16px;
+    padding: 26px;
 }
+.feature svg { width: 34px; height: 34px; }
+.feature p { margin: 6px 0 0; font-size: 15px; }
 
-.feature small {
-    color: var(--gold);
-    letter-spacing: 2px;
-}
-
-.feature h3 {
-    font-size: 21px;
-    font-weight: normal;
-}
-
-.partners {
-    background: linear-gradient(135deg, #181614, #111113);
+/* HORZEO+ */
+.premium {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: linear-gradient(135deg, #191714, #111113);
     border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 45px;
+    border-radius: 22px;
+    padding: 48px;
 }
+.premium .phone { position: static; width: 240px; margin: auto; }
 
-footer {
-    border-top: 1px solid var(--border);
-    padding: 35px 6%;
+table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+th, td { padding: 11px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--gold); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+td:not(:first-child), th:not(:first-child) { text-align: center; }
+td { color: var(--muted); }
+td:first-child { color: var(--text); }
+.price { font-family: Georgia, serif; font-size: 26px; color: var(--text); }
+.price small { font-family: inherit; font-size: 14px; color: var(--muted); }
+
+/* Sources */
+.sources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+.source { border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.source a { color: var(--gold); }
+.source p { margin: 4px 0 0; font-size: 14px; }
+
+/* Questions */
+details {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+summary { cursor: pointer; font-size: 17px; font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; float: right; color: var(--gold); font-size: 22px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 0; }
+
+/* Contact */
+.contact {
     text-align: center;
-    color: var(--muted);
-    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 56px 8%;
+    margin-bottom: 90px;
+    background: var(--surface);
+}
+.contact .buttons { justify-content: center; }
+
+footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
+footer nav { position: static; background: none; border: 0; backdrop-filter: none; }
+footer .legal { display: flex; flex-wrap: wrap; gap: 20px; }
+footer .legal a { color: var(--muted); }
+footer .legal a:hover { color: var(--gold); }
+
+@media (max-width: 900px) {
+    .links a:not(.keep) { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .phones { height: 470px; }
+    .phones .phone { width: 210px; }
+    .phones .phone:first-child { left: 2%; }
+    .phones .phone:last-child { right: 2%; }
+    .statistics .wrap { grid-template-columns: repeat(2, 1fr); }
+    .steps, .features, .sources { grid-template-columns: 1fr; }
+    .premium { grid-template-columns: 1fr; padding: 28px 20px; }
 }
 
-a:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 5px;
+@media (max-width: 420px) {
+    .phones { height: 400px; }
+    .phones .phone { width: 175px; border-width: 7px; border-radius: 28px; }
 }
 
-@media (max-width: 760px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 40px;
-    }
-
-    .statistics {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .partners {
-        padding: 25px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 }
 </style>
 </head>
@@ -229,187 +285,286 @@ a:focus-visible {
 <body>
 
 <nav>
-    <a href="#" class="logo">HORZEO</a>
-
-    <div class="links">
-        <a href="#technology">Technologie</a>
-        <a href="#catalogue">Catalogue</a>
-        <a href="#partners">Partenaires</a>
+    <div class="wrap">
+        <a href="#" class="logo" aria-label="HORZEO">HORZEO</a>
+        <div class="links">
+            <a href="#how" data-i18n="nav.how">Comment ça marche</a>
+            <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
+            <a href="#premium">HORZEO+</a>
+            <a href="#contact" data-i18n="nav.contact">Contact</a>
+            <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
+        </div>
     </div>
 </nav>
 
 <main>
 
-<div class="hero">
+<div class="wrap hero">
     <div>
-        <div class="eyebrow">Watch Intelligence · En développement</div>
-
-        <h1>Le temps.<br>Réinventé par <span>l'IA.</span></h1>
-
-        <p>
-            Identifiez vos montres grâce à l'intelligence artificielle.
-            Découvrez leurs références, explorez l'univers horloger
-            et suivez votre collection depuis une seule application.
+        <div class="eyebrow" data-i18n="hero.eyebrow">Reconnaissance horlogère par IA</div>
+        <h1 data-i18n-html="hero.title">Visez. Scannez.<br><span>Connaissez</span> votre montre.</h1>
+        <p class="lead" data-i18n="hero.lead">
+            Passez votre téléphone au-dessus d'une montre : HORZEO reconnaît la marque,
+            le modèle et la référence exacte, puis affiche ses caractéristiques et sa
+            valeur. Explorez 80 000 références et suivez ce que vaut votre collection.
         </p>
-
-        <a href="#technology" class="button">
-            Découvrir HORZEO
-        </a>
+        <div class="buttons">
+            <span class="store" aria-label="Bientôt sur l'App Store">
+                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5f3ef" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1-2.8-4.2zM13.9 5.3c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+                <span><span data-i18n="hero.soon">Bientôt sur</span><strong>App Store</strong></span>
+            </span>
+            <a class="button ghost" href="#how" data-i18n="hero.discover">Découvrir l'app</a>
+        </div>
     </div>
 
-    <div class="watch">
-        <svg viewBox="0 0 400 400" role="img"
-             aria-label="Illustration originale d'un cadran de montre">
-
-            <circle cx="200" cy="200" r="183"
-                    fill="#101012" stroke="#393430" stroke-width="3"/>
-
-            <circle cx="200" cy="200" r="167"
-                    fill="#111316" stroke="#c9a66b" stroke-width="2"/>
-
-            <circle cx="200" cy="200" r="151"
-                    fill="none" stroke="#61513b"
-                    stroke-width="8" stroke-dasharray="2 13.8"/>
-
-            <g stroke="#c9a66b" stroke-width="5">
-                <path d="M200 43V63 M200 337V357"/>
-                <path d="M43 200H63 M337 200H357"/>
-                <path d="M89 89L103 103 M297 297L311 311"/>
-                <path d="M311 89L297 103 M103 297L89 311"/>
-                <path d="M122 65L132 82 M268 318L278 335"/>
-                <path d="M65 122L82 132 M318 268L335 278"/>
-                <path d="M278 65L268 82 M132 318L122 335"/>
-                <path d="M335 122L318 132 M82 268L65 278"/>
-            </g>
-
-            <text x="200" y="125" text-anchor="middle"
-                  fill="#c9a66b" font-size="17" letter-spacing="5">
-                HORZEO
-            </text>
-
-            <text x="200" y="285" text-anchor="middle"
-                  fill="#aaa8a4" font-size="10" letter-spacing="3">
-                WATCH INTELLIGENCE
-            </text>
-
-            <path d="M200 200L130 145" stroke="#e1cfaa"
-                  stroke-width="8" stroke-linecap="round"/>
-
-            <path d="M200 200L288 111" stroke="#e1cfaa"
-                  stroke-width="5" stroke-linecap="round"/>
-
-            <path d="M200 200L227 319"
-                  stroke="#c9a66b" stroke-width="2"/>
-
-            <circle cx="200" cy="200" r="8" fill="#c9a66b"/>
-
-            <path d="M20 120V20H120 M280 20H380V120
-                     M20 280V380H120 M280 380H380V280"
-                  stroke="#c9a66b" opacity=".55"
-                  stroke-width="2" fill="none"/>
-        </svg>
+    <div class="phones" aria-hidden="true">
+        <div class="phone"><img src="assets/screens/explore.webp" width="424" height="780" alt="" loading="eager"></div>
+        <div class="phone"><img src="assets/screens/watch.webp" width="424" height="780" alt="" loading="eager"></div>
     </div>
 </div>
 
-<div class="statistics" id="catalogue">
-    <div class="stat">
-        <strong>67 297</strong>
-        <span>Références</span>
-    </div>
-
-    <div class="stat">
-        <strong>250</strong>
-        <span>Marques</span>
-    </div>
-
-    <div class="stat">
-        <strong>33 129</strong>
-        <span>Montres illustrées</span>
-    </div>
-
-    <div class="stat">
-        <strong>30 125</strong>
-        <span>Montres avec données de prix</span>
+<div class="statistics">
+    <div class="wrap">
+        <div class="stat"><strong>80 923</strong><span data-i18n="stats.refs">références</span></div>
+        <div class="stat"><strong>250</strong><span data-i18n="stats.brands">marques, de Casio à Patek Philippe</span></div>
+        <div class="stat"><strong>44 178</strong><span data-i18n="stats.photos">montres illustrées</span></div>
+        <div class="stat"><strong>35 723</strong><span data-i18n="stats.prices">montres avec des données de prix</span></div>
     </div>
 </div>
 
-<section id="technology">
-    <div class="eyebrow">Notre technologie</div>
-    <h2>Une nouvelle façon d'explorer l'horlogerie.</h2>
-
-    <div class="features">
-
-        <article class="feature">
-            <small>RECONNAISSANCE</small>
-            <h3>HORZEO AI Scanner</h3>
-            <p>
-                Analyse visuelle, reconnaissance de texte et
-                recherche de références similaires dans notre catalogue.
-            </p>
-        </article>
-
-        <article class="feature">
-            <small>CONNAISSANCE</small>
-            <h3>Catalogue horloger</h3>
-            <p>
-                Explorez les marques, modèles, références
-                et caractéristiques techniques disponibles.
-            </p>
-        </article>
-
-        <article class="feature">
-            <small>COLLECTION</small>
-            <h3>Votre patrimoine horloger</h3>
-            <p>
-                Organisez votre collection et consultez les données
-                de prix disponibles, actuelles ou historiques.
-            </p>
-        </article>
-
+<section id="how" class="wrap">
+    <div class="intro">
+        <div class="eyebrow" data-i18n="how.eyebrow">Comment ça marche</div>
+        <h2 data-i18n="how.title">Trois gestes, aucune connaissance requise.</h2>
     </div>
-
-    <p>
-        HORZEO est actuellement en développement.
-        Les identifications visuelles restent des suggestions
-        à vérifier. Les statistiques du catalogue correspondent
-        au relevé du 27 novembre 2026.
-    </p>
+    <div class="steps">
+        <div class="step">
+            <div class="phone"><img src="assets/screens/onboarding.webp" width="424" height="780" alt="Écran de scan de HORZEO" loading="lazy" decoding="async"></div>
+            <span class="number">1</span>
+            <h3 data-i18n="how.s1">Visez la montre</h3>
+            <p data-i18n="how.s1p">Au poignet ou posée sur une table. Une bonne lumière et un cadran net suffisent.</p>
+        </div>
+        <div class="step">
+            <div class="phone"><img src="assets/screens/watch.webp" width="424" height="780" alt="Fiche d'une montre dans HORZEO" loading="lazy"></div>
+            <span class="number">2</span>
+            <h3 data-i18n="how.s2">HORZEO l'identifie</h3>
+            <p data-i18n="how.s2p">Référence exacte, photos, caractéristiques et prix, chacun avec sa source.</p>
+        </div>
+        <div class="step">
+            <div class="phone"><img src="assets/screens/home.webp" width="424" height="780" alt="Accueil de HORZEO" loading="lazy"></div>
+            <span class="number">3</span>
+            <h3 data-i18n="how.s3">Ajoutez-la à votre collection</h3>
+            <p data-i18n="how.s3p">Prix d'achat, entretiens, valeur qui évolue : toute votre collection au même endroit.</p>
+        </div>
+    </div>
 </section>
 
-<section id="partners">
-    <div class="partners">
-        <div class="eyebrow">Partenariats</div>
+<section id="features" class="wrap">
+    <div class="intro">
+        <div class="eyebrow" data-i18n="features.eyebrow">Fonctionnalités</div>
+        <h2 data-i18n="features.title">Tout ce qu'un amateur de montres attend.</h2>
+    </div>
+    <div class="features">
+        <article class="feature">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 14V9a3 3 0 0 1 3-3h5M26 6h5a3 3 0 0 1 3 3v5M34 26v5a3 3 0 0 1-3 3h-5M14 34H9a3 3 0 0 1-3-3v-5" stroke="#c9a66b" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="20" r="7" stroke="#f5f3ef" stroke-width="2.2" fill="none"/></svg>
+            <h3 data-i18n="f.scan">Scanner IA</h3>
+            <p data-i18n="f.scanp">Le moteur visuel HORZEO, épaulé par Claude (Anthropic) si vous l'autorisez, retrouve la référence exacte, même au poignet.</p>
+        </article>
+        <article class="feature">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" stroke="#c9a66b" stroke-width="2.5" fill="none"/><path d="M25 25l9 9" stroke="#c9a66b" stroke-width="3" stroke-linecap="round"/></svg>
+            <h3 data-i18n="f.catalogue">80 000 références</h3>
+            <p data-i18n="f.cataloguep">Cherchez par nom ou par référence, filtrez par marque, matière, diamètre ou prix.</p>
+        </article>
+        <article class="feature">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30l9-9 6 5 13-14" stroke="#c9a66b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 35h28" stroke="#f5f3ef" stroke-width="2"/></svg>
+            <h3 data-i18n="f.prices">Des prix honnêtes</h3>
+            <p data-i18n="f.pricesp">Estimation de marché, prix public ou annonces : la nature et la source de chaque prix sont toujours indiquées.</p>
+        </article>
+        <article class="feature">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="12" height="22" rx="4" stroke="#f5f3ef" stroke-width="2.2" fill="none"/><rect x="22" y="9" width="12" height="22" rx="4" stroke="#c9a66b" stroke-width="2.2" fill="none"/></svg>
+            <h3 data-i18n="f.collection">Votre collection</h3>
+            <p data-i18n="f.collectionp">Valeur totale, plus-value, historique d'entretien et répartition par marque.</p>
+        </article>
+        <article class="feature">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6a9 9 0 0 0-9 9v7l-3 5h24l-3-5v-7a9 9 0 0 0-9-9z" stroke="#c9a66b" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M16 31a4 4 0 0 0 8 0" stroke="#f5f3ef" stroke-width="2.2" fill="none"/></svg>
+            <h3 data-i18n="f.alerts">Alertes de prix</h3>
+            <p data-i18n="f.alertsp">Soyez prévenu quand la montre que vous suivez passe sous le prix que vous visez.</p>
+        </article>
+        <article class="feature">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z" stroke="#c9a66b" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M15 20l4 4 7-8" stroke="#f5f3ef" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+            <h3 data-i18n="f.privacy">Respect de votre vie privée</h3>
+            <p data-i18n="f.privacyp">Les photos de scan ne sont pas conservées. Pas de publicité, pas de revente de données. En français et en anglais.</p>
+        </article>
+    </div>
+</section>
 
-        <h2>Construisons ensemble l'avenir de l'horlogerie numérique.</h2>
+<section id="premium" class="wrap">
+    <div class="premium">
+        <div>
+            <div class="eyebrow">HORZEO+</div>
+            <h2 data-i18n="p.title">Gratuit pour découvrir. <span>HORZEO+</span> pour les collectionneurs.</h2>
+            <table>
+                <thead>
+                    <tr><th></th><th data-i18n="p.free">Gratuit</th><th>HORZEO+</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td data-i18n="p.r1">Analyses IA</td><td data-i18n="p.r1f">5 par jour</td><td data-i18n="p.unlimited">Illimitées</td></tr>
+                    <tr><td data-i18n="p.r2">Montres dans la collection</td><td>5</td><td data-i18n="p.unlimited2">Illimitées</td></tr>
+                    <tr><td data-i18n="p.r3">Alertes de prix</td><td>1</td><td data-i18n="p.unlimited3">Illimitées</td></tr>
+                    <tr><td data-i18n="p.r4">Évolution de la valeur</td><td>—</td><td>✓</td></tr>
+                    <tr><td data-i18n="p.r5">Rapport de valeur PDF pour l'assureur</td><td>—</td><td>✓</td></tr>
+                    <tr><td data-i18n="p.r6">Export de la collection</td><td>—</td><td>✓</td></tr>
+                </tbody>
+            </table>
+            <div class="price">29,99 € <small data-i18n="p.year">par an</small> · 3,99 € <small data-i18n="p.month">par mois</small></div>
+            <p data-i18n="p.note">Essai gratuit, sans engagement, résiliable à tout moment depuis votre compte App Store.</p>
+        </div>
+        <div class="phone"><img src="assets/screens/premium.webp" width="424" height="780" alt="Écran HORZEO+" loading="lazy"></div>
+    </div>
+</section>
 
-        <p>
-            HORZEO souhaite collaborer avec les marques,
-            revendeurs et fournisseurs de données horlogères
-            afin d'améliorer son catalogue et de développer
-            des fonctionnalités de comparaison de prix et
-            de découverte de produits.
-        </p>
+<section id="sources" class="wrap">
+    <div class="intro">
+        <div class="eyebrow" data-i18n="s.eyebrow">Sources et partenaires</div>
+        <h2 data-i18n="s.title">Des données vérifiables, citées à chaque fois.</h2>
+        <p data-i18n="s.lead">HORZEO s'appuie sur des sources reconnues. Chaque photo et chaque prix affiché dans l'app indique son origine.</p>
+    </div>
+    <div class="sources">
+        <div class="source"><a href="https://dials.co" rel="noopener">Dials</a><p data-i18n="s.dials">Catalogue de référence et photos de montres.</p></div>
+        <div class="source"><a href="https://www.360d.io" rel="noopener">360d.io</a><p data-i18n="s.360">Estimations de marché des montres.</p></div>
+        <div class="source"><a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a><p data-i18n="s.commons">Photos sous licence libre, créditées à leurs auteurs.</p></div>
+    </div>
+    <p data-i18n="s.partner">Marque, revendeur ou fournisseur de données horlogères ? Nous cherchons des flux produits, des données techniques et des photos autorisées pour la reconnaissance visuelle.</p>
+</section>
 
-        <p>
-            Nous recherchons notamment des flux produits,
-            des données techniques et des licences d'utilisation
-            d'images adaptées à la reconnaissance visuelle.
-        </p>
+<section id="faq" class="wrap">
+    <div class="intro">
+        <div class="eyebrow" data-i18n="q.eyebrow">Questions fréquentes</div>
+        <h2 data-i18n="q.title">Bon à savoir.</h2>
+    </div>
+    <details>
+        <summary data-i18n="q.q1">Quand l'application sera-t-elle disponible ?</summary>
+        <p data-i18n="q.a1">HORZEO est en phase finale de test. La sortie sur l'App Store est prévue début 2027 ; écrivez-nous pour être prévenu.</p>
+    </details>
+    <details>
+        <summary data-i18n="q.q2">L'application est-elle gratuite ?</summary>
+        <p data-i18n="q.a2">Oui : le scanner, le catalogue et une collection de 5 montres sont gratuits, sans publicité. HORZEO+ débloque l'usage illimité et les fonctions pour collectionneurs.</p>
+    </details>
+    <details>
+        <summary data-i18n="q.q3">Que deviennent mes photos ?</summary>
+        <p data-i18n="q.a3">Elles servent uniquement à reconnaître la montre, puis sont effacées. Si vous l'acceptez, la photo est aussi analysée par Claude (Anthropic). Vous pouvez choisir de partager une photo pour illustrer le catalogue ; elle est alors publiée sans votre nom.</p>
+    </details>
+    <details>
+        <summary data-i18n="q.q4">La reconnaissance est-elle fiable ?</summary>
+        <p data-i18n="q.a4">La marque est reconnue dans la quasi-totalité des cas et la référence exacte le plus souvent. HORZEO vous indique quand il hésite : vérifiez toujours la référence avant un achat.</p>
+    </details>
+    <details>
+        <summary data-i18n="q.q5">Les prix sont-ils des estimations officielles ?</summary>
+        <p data-i18n="q.a5">Non. Ce sont des valeurs indicatives (estimations de marché, prix publics, annonces) dont la source est toujours affichée. HORZEO ne remplace pas l'expertise d'un professionnel.</p>
+    </details>
+</section>
 
-        <a class="button"
-           href="https://github.com/a67e">
-            Découvrir le développeur
-        </a>
+<section id="contact" class="wrap">
+    <div class="contact">
+        <div class="eyebrow" data-i18n="c.eyebrow">Contact</div>
+        <h2 data-i18n="c.title">Une question, un partenariat ?</h2>
+        <p data-i18n="c.lead">Écrivez-nous, nous répondons personnellement.</p>
+        <div class="buttons">
+            <a class="button primary" href="mailto:arthur.horzeo@gmail.com">arthur.horzeo@gmail.com</a>
+        </div>
     </div>
 </section>
 
 </main>
 
 <footer>
-    <div class="logo">HORZEO</div>
-    <p>Watch Intelligence — France</p>
-    © 2026 HORZEO · Projet en développement
+    <div class="wrap">
+        <div>
+            <div class="logo">HORZEO</div>
+            <span>© 2026 HORZEO · Watch Intelligence · France</span>
+        </div>
+        <div class="legal">
+            <a href="confidentialite.html" data-i18n="footer.privacy">Confidentialité</a>
+            <a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a>
+            <a href="#contact" data-i18n="footer.contact">Contact</a>
+        </div>
+    </div>
 </footer>
+
+<script>
+// Version anglaise : les textes français sont dans la page, l'anglais ici.
+var EN = {
+    "nav.how": "How it works", "nav.features": "Features", "nav.contact": "Contact",
+    "hero.eyebrow": "AI watch recognition",
+    "hero.title": "Point. Scan.<br><span>Know</span> your watch.",
+    "hero.lead": "Hold your phone over a watch: HORZEO recognises the brand, the model and the exact reference, then shows its specifications and its value. Explore 80,000 references and follow what your collection is worth.",
+    "hero.soon": "Coming soon on", "hero.discover": "Discover the app",
+    "stats.refs": "references", "stats.brands": "brands, from Casio to Patek Philippe",
+    "stats.photos": "watches with photos", "stats.prices": "watches with price data",
+    "how.eyebrow": "How it works", "how.title": "Three steps, no expertise needed.",
+    "how.s1": "Point at the watch", "how.s1p": "On the wrist or on a table. Good light and a sharp dial are all it takes.",
+    "how.s2": "HORZEO identifies it", "how.s2p": "Exact reference, photos, specifications and prices, each with its source.",
+    "how.s3": "Add it to your collection", "how.s3p": "Purchase price, services, a value that evolves: your whole collection in one place.",
+    "features.eyebrow": "Features", "features.title": "Everything a watch lover expects.",
+    "f.scan": "AI scanner", "f.scanp": "The HORZEO vision engine, helped by Claude (Anthropic) when you allow it, finds the exact reference, even on the wrist.",
+    "f.catalogue": "80,000 references", "f.cataloguep": "Search by name or reference, filter by brand, material, diameter or price.",
+    "f.prices": "Honest prices", "f.pricesp": "Market estimate, retail price or listings: the kind and the source of every price are always shown.",
+    "f.collection": "Your collection", "f.collectionp": "Total value, gains, service history and breakdown by brand.",
+    "f.alerts": "Price alerts", "f.alertsp": "Get notified when the watch you follow drops below your target price.",
+    "f.privacy": "Your privacy respected", "f.privacyp": "Scan photos are not kept. No ads, no data resale. In English and French.",
+    "p.title": "Free to discover. <span>HORZEO+</span> for collectors.",
+    "p.free": "Free", "p.r1": "AI scans", "p.r1f": "5 per day", "p.unlimited": "Unlimited",
+    "p.r2": "Watches in the collection", "p.unlimited2": "Unlimited", "p.r3": "Price alerts", "p.unlimited3": "Unlimited",
+    "p.r4": "Value history", "p.r5": "PDF valuation report for your insurer", "p.r6": "Collection export",
+    "p.year": "per year", "p.month": "per month",
+    "p.note": "Free trial, no commitment, cancel anytime from your App Store account.",
+    "s.eyebrow": "Sources and partners", "s.title": "Verifiable data, credited every time.",
+    "s.lead": "HORZEO relies on recognised sources. Every photo and every price in the app shows where it comes from.",
+    "s.dials": "Reference catalogue and watch photos.", "s.360": "Watch market estimates.",
+    "s.commons": "Freely licensed photos, credited to their authors.",
+    "s.partner": "A brand, retailer or watch data provider? We are looking for product feeds, technical data and photos licensed for visual recognition.",
+    "q.eyebrow": "FAQ", "q.title": "Good to know.",
+    "q.q1": "When will the app be available?", "q.a1": "HORZEO is in its final testing phase. The App Store release is planned for early 2027; write to us to be notified.",
+    "q.q2": "Is the app free?", "q.a2": "Yes: the scanner, the catalogue and a 5-watch collection are free, with no ads. HORZEO+ unlocks unlimited use and collector features.",
+    "q.q3": "What happens to my photos?", "q.a3": "They are only used to recognise the watch, then deleted. If you allow it, the photo is also analysed by Claude (Anthropic). You can choose to share a photo to illustrate the catalogue; it is then published without your name.",
+    "q.q4": "Is the recognition reliable?", "q.a4": "The brand is recognised almost every time and the exact reference most of the time. HORZEO tells you when it hesitates: always check the reference before buying.",
+    "q.q5": "Are the prices official valuations?", "q.a5": "No. They are indicative values (market estimates, retail prices, listings) and their source is always shown. HORZEO does not replace a professional appraisal.",
+    "c.eyebrow": "Contact", "c.title": "A question, a partnership?", "c.lead": "Write to us, we answer personally.",
+    "footer.privacy": "Privacy", "footer.legal": "Legal notice", "footer.contact": "Contact"
+};
+
+(function () {
+    var nodes = document.querySelectorAll("[data-i18n], [data-i18n-html]");
+    var french = {};
+    nodes.forEach(function (node) {
+        french[node.getAttribute("data-i18n") || node.getAttribute("data-i18n-html")] = node.innerHTML;
+    });
+
+    function apply(lang) {
+        nodes.forEach(function (node) {
+            var key = node.getAttribute("data-i18n") || node.getAttribute("data-i18n-html");
+            var text = lang === "en" ? EN[key] : french[key];
+            if (text === undefined) return;
+            if (node.hasAttribute("data-i18n-html") || lang !== "en") node.innerHTML = text;
+            else node.textContent = text;
+        });
+        document.documentElement.lang = lang;
+        var button = document.getElementById("lang");
+        button.textContent = lang === "en" ? "FR" : "EN";
+        button.setAttribute("aria-label", lang === "en" ? "Passer en français" : "Switch to English");
+        try { localStorage.setItem("horzeo_site_lang", lang); } catch (e) {}
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem("horzeo_site_lang"); } catch (e) {}
+    var lang = saved || ((navigator.language || "fr").slice(0, 2) === "fr" ? "fr" : "en");
+    if (lang === "en") apply("en");
+
+    document.getElementById("lang").addEventListener("click", function () {
+        apply(document.documentElement.lang === "en" ? "fr" : "en");
+    });
+})();
+</script>
 
 </body>
 </html>
